@@ -1,0 +1,10 @@
+node_modules/
+build/
+vendor/
+*.zip
+*.tgz
+.eslintcache
+composer.lock
+.worktrees/
+test-results/
+playwright-report/

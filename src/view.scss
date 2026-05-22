@@ -1,0 +1,134 @@
+/**
+ * Block Interactivity — Transition Styles
+ *
+ * .ol-shows-on-interaction  — hidden by default, reveals when .ol-is-visible
+ * .ol-hides-on-interaction  — visible by default, hides when .ol-is-hidden
+ *
+ * Height is animated via max-height. Override --ol-interaction-max-height on
+ * very tall panels that need to expand beyond the 32rem default.
+ */
+
+/* stylelint-disable declaration-no-important */
+
+.ol-shows-on-interaction {
+	overflow: hidden;
+	max-height: 0;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		max-height 150ms ease-in-out,
+		opacity 150ms ease-in-out,
+		margin 150ms ease-in-out,
+		padding 150ms ease-in-out,
+		gap 150ms ease-in-out;
+}
+
+.ol-shows-on-interaction:not(.ol-is-visible) {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.ol-shows-on-interaction.ol-is-visible {
+	transition-duration: 500ms, 500ms, 500ms, 500ms, 500ms;
+	max-height: var(--ol-interaction-max-height, 32rem);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+[data-wp-init="actions.initObserver"] .ol-shows-on-interaction {
+	transition-duration: 500ms, 500ms, 500ms, 500ms, 500ms;
+}
+
+[data-wp-init="actions.initObserver"] .ol-shows-on-interaction.ol-is-visible {
+	transition-duration: 150ms, 150ms, 150ms, 150ms, 150ms;
+}
+
+.ol-hides-on-interaction {
+	overflow: hidden;
+	max-height: var(--ol-interaction-max-height, 32rem);
+	opacity: 1;
+	transition:
+		max-height 500ms ease-in-out,
+		opacity 500ms ease-in-out,
+		margin 500ms ease-in-out,
+		padding 500ms ease-in-out,
+		gap 500ms ease-in-out;
+}
+
+.ol-hides-on-interaction.ol-is-hidden {
+	max-height: 0;
+	opacity: 0;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	pointer-events: none;
+}
+
+/* ── Animation type modifiers ─────────────────────────────────────────────────
+ *
+ * .ol-anim-fade   — only opacity transitions; height/margin jump instantly
+ * .ol-anim-height — only height/margin transition; opacity stays 1
+ */
+
+.ol-shows-on-interaction.ol-anim-fade {
+	max-height: var(--ol-interaction-max-height, 32rem);
+	transition:
+		max-height 0ms,
+		opacity 150ms ease-in-out,
+		margin 0ms,
+		padding 0ms,
+		gap 0ms;
+}
+
+.ol-shows-on-interaction.ol-anim-fade.ol-is-visible {
+	transition-duration: 0ms, 500ms, 0ms, 0ms, 0ms;
+}
+
+.ol-shows-on-interaction.ol-anim-height {
+	opacity: 1;
+	transition:
+		max-height 150ms ease-in-out,
+		opacity 0ms,
+		margin 150ms ease-in-out,
+		padding 150ms ease-in-out,
+		gap 150ms ease-in-out;
+}
+
+.ol-shows-on-interaction.ol-anim-height.ol-is-visible {
+	opacity: 1;
+	transition-duration: 500ms, 0ms, 500ms, 500ms, 500ms;
+}
+
+.ol-hides-on-interaction.ol-anim-fade {
+	transition:
+		max-height 0ms,
+		opacity 500ms ease-in-out,
+		margin 0ms,
+		padding 0ms,
+		gap 0ms;
+}
+
+.ol-hides-on-interaction.ol-anim-fade.ol-is-hidden {
+	max-height: var(--ol-interaction-max-height, 32rem);
+	opacity: 0;
+	margin-top: revert !important;
+	margin-bottom: revert !important;
+	padding-top: revert !important;
+	padding-bottom: revert !important;
+}
+
+.ol-hides-on-interaction.ol-anim-height {
+	transition:
+		max-height 500ms ease-in-out,
+		opacity 0ms,
+		margin 500ms ease-in-out,
+		padding 500ms ease-in-out,
+		gap 500ms ease-in-out;
+}
+
+.ol-hides-on-interaction.ol-anim-height.ol-is-hidden {
+	opacity: 1;
+}
